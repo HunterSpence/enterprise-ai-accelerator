@@ -2,7 +2,7 @@
 
 > **Evaluation prototype — pre-production, solo-maintained. Not a certification and not a compliance determination.**
 
-**AI-native unified cloud governance platform — multi-cloud discovery, 6R migration planning, IaC security, FinOps intelligence, 11-framework compliance, tamper-evident AI audit, and executive AI chat. Built entirely on Claude Fable 5. Zero paid SaaS dependencies.**
+**AI-native unified cloud governance platform — multi-cloud discovery, 6R migration planning, IaC security, FinOps intelligence, 11-framework compliance, tamper-evident AI audit, and executive AI chat. Built on Anthropic's Claude. Zero paid SaaS dependencies.**
 
 [![CI](https://img.shields.io/badge/CI-tests%20%2B%20evals-brightgreen.svg)](.github/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
@@ -43,7 +43,7 @@ This platform is the opposite bet: **a working, self-hosted, MIT-licensed govern
 
 ## What this is
 
-Enterprise AI Accelerator is an AI-native unified cloud governance platform built exclusively on Claude Fable 5 and open-source dependencies. It replaces the fragmented point solutions — migration tools, IaC scanners, FinOps dashboards, compliance auditors — that enterprise teams currently assemble from five to ten separate vendors, and does so at a fraction of the cost with a single audit trail. The platform covers the full cloud governance lifecycle: discover your multi-cloud estate, classify workloads for migration, scan infrastructure code for security and compliance violations, optimize cloud spend down to carbon emissions, and surface every decision in a tamper-evident audit chain designed for EU AI Act Annex IV evidence. Everything runs on a single Anthropic subscription with no paid SaaS intermediaries.
+Enterprise AI Accelerator is an AI-native unified cloud governance platform built on Anthropic's Claude (Fable 5, Sonnet 4.6, Haiku 5.5) and open-source dependencies. It replaces the fragmented point solutions — migration tools, IaC scanners, FinOps dashboards, compliance auditors — that enterprise teams currently assemble from five to ten separate vendors, and does so at a fraction of the cost with a single audit trail. The platform covers the full cloud governance lifecycle: discover your multi-cloud estate, classify workloads for migration, scan infrastructure code for security and compliance violations, optimize cloud spend down to carbon emissions, and surface every decision in a tamper-evident audit chain designed for EU AI Act Annex IV evidence. The AI paths run on your own Anthropic API key, with no paid SaaS intermediaries.
 
 ---
 
@@ -87,7 +87,7 @@ No Big-6 platform publicly ships any of these as inspectable, self-hostable arti
 
 ## What This Replaces
 
-> **Bottom line.** A Big 6 cloud-transformation engagement delivers recommendations in 12–18 months for **$3.2M–$12M**. This platform ships the equivalent technical surface area today for **$25K–$80K / year** — one Anthropic subscription, zero paid SaaS, a single tamper-evident audit trail. Pricing details: [PRICING.md](PRICING.md).
+> **Bottom line.** A Big 6 cloud-transformation engagement delivers recommendations in 12–18 months for **$3.2M–$12M**. This platform ships the equivalent technical surface area today for **$25K–$80K / year** — one Anthropic API key, zero paid SaaS, a single tamper-evident audit trail. Pricing details: [PRICING.md](PRICING.md).
 
 ### Big 6 consulting platforms
 
@@ -131,7 +131,7 @@ No Big-6 platform publicly ships any of these as inspectable, self-hostable arti
 ## About vendor lock-in (the question every buyer asks)
 
 - **License:** MIT. Fork it, white-label it, leave any time. There is no proprietary tier withholding core capability.
-- **Your cloud, your data:** all computation runs in your own account; the Anthropic API is the only external call. See [docs/SOVEREIGN_DEPLOYMENT.md](docs/SOVEREIGN_DEPLOYMENT.md) for sovereign and regulated-environment deployment, including routing options through cloud-provider model endpoints.
+- **Your cloud, your data:** all computation runs in your own account; model calls go to the Anthropic API, dependency CVE scans query OSV.dev, and integrations call only the services you configure. See [docs/SOVEREIGN_DEPLOYMENT.md](docs/SOVEREIGN_DEPLOYMENT.md) for sovereign and regulated-environment deployment, including routing options through cloud-provider model endpoints.
 - **Model abstraction:** every model call goes through `core/AIClient` + `ModelRouter`; model IDs live in one file (`core/models.py`) with environment overrides. Migrating tiers is a config change, not a rewrite — this release's Opus 4.7 → Fable 5 migration exercised exactly that path.
 - **Open interfaces everywhere:** MCP for tools, SARIF 2.1.0 for findings, CycloneDX for SBOM/ML-BOM, FOCUS for billing data, OpenTelemetry for traces. Nothing is exportable only through us.
 
@@ -165,7 +165,7 @@ All module demos run offline against synthetic fixtures — **demo mode never ca
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
 │                              Entry Points                                        │
-│   CLI  ·  MCP Server (19 tools, stdio + streamable-HTTP)  ·  Python SDK  ·      │
+│   CLI  ·  MCP Server (18 tools, stdio + streamable-HTTP)  ·  Python SDK  ·      │
 │   Webhook Dispatcher                                                             │
 └──────┬──────────────────┬────────────────────┬──────────────────────────────────┘
        │                  │                    │
@@ -253,7 +253,7 @@ The platform also **dogfoods its own audit regime**: every MCP tool call made ag
 | **integrations/** | Notification + ticketing | `FindingRouter`, `WebhookDispatcher`, adapters | Slack / Jira / ServiceNow / GitHub / Teams / PagerDuty / SMTP with retry + circuit-breaker |
 | **observability/** | Full OTEL stack | `TelemetryClient`, `PrometheusExporter`, Grafana dashboards | gen_ai.* conventions, Prometheus metrics, Grafana platform + cost dashboards, Jaeger traces |
 | **risk_aggregator.py** | Cross-module risk score | `WorkloadRiskAggregator` | Unified 0–100 score from any combination of module outputs |
-| **mcp_server.py** | MCP surface | 19 tools + resources + prompts | Every module drivable from Claude Code / Claude Desktop; stdio + streamable-HTTP (+ legacy SSE); bearer-token auth; Merkle-audited tool calls |
+| **mcp_server.py** | MCP surface | 18 tools + resources + prompts | Every module drivable from Claude Code / Claude Desktop; stdio + streamable-HTTP (+ legacy SSE); bearer-token auth; Merkle-audited tool calls |
 
 ---
 
@@ -399,7 +399,7 @@ All demos run offline by default — demo mode performs no billable API calls. S
 
 ## MCP Surface
 
-Every module is drivable from Claude Code / Claude Desktop / any MCP client: 19 tools, plus resources and prompts.
+Every module is drivable from Claude Code / Claude Desktop / any MCP client: 18 tools, plus resources and prompts.
 
 ### Transports
 
